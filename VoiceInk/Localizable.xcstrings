@@ -1,6 +1,454 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Added with Choose Apps? Click ⓘ next to Yap and turn on Control Your Entire Mac and All Apps." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit „Apps“ hinzugefügt? Klicke neben Yap auf ⓘ und aktiviere „Control Your Entire Mac and All Apps“."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouté avec « Choisir des apps » ? Cliquez sur ⓘ à côté de Yap et activez « Control Your Entire Mac and All Apps »."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已用“选取App”添加？点按 Yap 旁边的 ⓘ，然后打开“Control Your Entire Mac and All Apps”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已用「選擇 App」加入？按一下 Yap 旁邊的 ⓘ，然後開啟「Control Your Entire Mac and All Apps」。"
+          }
+        }
+      }
+    },
+    "Allow Yap in %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yap in „%@“ erlauben"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez Yap dans « %@ »"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“%@”中允许 Yap"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「%@」中允許 Yap"
+          }
+        }
+      }
+    },
+    "Choose Override System Protections, not Choose Apps." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle „Override System Protections“, nicht „Apps“."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez « Override System Protections », et non « Choisir des apps »."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择“Override System Protections”，不要选“选取App”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇「Override System Protections」，不要選「選擇 App」。"
+          }
+        }
+      }
+    },
+    "Click Open Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf „Einstellungen öffnen“."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur « Ouvrir les paramètres »."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按“打开设置”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下「開啟設定」。"
+          }
+        }
+      }
+    },
+    "Click each OK, then Allow System & App Protection Override, and confirm with your password." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke jeweils auf „OK“, dann auf „Allow System & App Protection Override“, und bestätige mit deinem Passwort."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur chaque « OK », puis sur « Allow System & App Protection Override », et confirmez avec votre mot de passe."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按每个“OK”，然后点按“Allow System & App Protection Override”，并输入密码确认。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下每個「OK」，然後按一下「Allow System & App Protection Override」，並輸入密碼確認。"
+          }
+        }
+      }
+    },
+    "Couldn't paste. Allow Yap in %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfügen fehlgeschlagen. Erlaube Yap in „%@“."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collage impossible. Autorisez Yap dans « %@ »."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法粘贴。请在“%@”中允许 Yap。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法貼上。請在「%@」中允許 Yap。"
+          }
+        }
+      }
+    },
+    "Device Control and Data Access" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerätesteuerung und Datenzugriff"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrôle de l’appareil et accès aux données"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设备控制和数据访问"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置控制和資料存取"
+          }
+        }
+      }
+    },
+    "How to allow Yap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So erlaubst du Yap den Zugriff"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment autoriser Yap"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如何允许 Yap"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如何允許 Yap"
+          }
+        }
+      }
+    },
+    "Limited" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingeschränkt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limité"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受限"
+          }
+        }
+      }
+    },
+    "Requires English. Set Language to English to use Zoom Polishing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfordert Englisch. Stellen Sie die Sprache auf Englisch, um Zoom-Glättung zu verwenden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessite l'anglais. Réglez la langue sur anglais pour utiliser Amélioration Zoom."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要英语。请将语言设为英语以使用 Zoom 润色。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要英文。請將語言設為英文以使用 Zoom 潤飾。"
+          }
+        }
+      }
+    },
+    "Scroll down, click +, and select Yap." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrolle nach unten, klicke auf + und wähle Yap."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites défiler vers le bas, cliquez sur + et sélectionnez Yap."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向下滚动，点按 +，然后选择 Yap。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向下捲動，按一下 +，然後選擇 Yap。"
+          }
+        }
+      }
+    },
+    "System & App Protection Override" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System & App Protection Override"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System & App Protection Override"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System & App Protection Override"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System & App Protection Override"
+          }
+        }
+      }
+    },
+    "This is the same permission Yap used before. macOS now shows it differently." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist dieselbe Berechtigung wie bisher. macOS zeigt sie jetzt nur anders an."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est la même autorisation qu’avant. macOS la présente simplement différemment."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这与 Yap 以前使用的权限相同，只是 macOS 现在的显示方式不同。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這與 Yap 以前使用的權限相同，只是 macOS 現在的顯示方式不同。"
+          }
+        }
+      }
+    },
+    "Yap needs full access to work properly." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yap braucht vollen Zugriff, um richtig zu funktionieren."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yap a besoin d’un accès complet pour fonctionner correctement."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yap 需要完全访问权限才能正常运行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yap 需要完整存取權限才能正常運作。"
+          }
+        }
+      }
+    },
+    "Zoom Polishing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom-Glättung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amélioration Zoom"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom 润色"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom 潤飾"
+          }
+        }
+      }
+    },
+    "Zoom's built-in polishing for Zoom Scribe transcripts, provided by Zoom AI Services. Add-on feature: Zoom may charge extra. See zoom.ai for details. English only." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zooms integrierte Glättung für Zoom-Scribe-Transkripte, bereitgestellt von Zoom AI Services. Zusatzfunktion: Zoom kann zusätzliche Gebühren berechnen. Details unter zoom.ai. Nur Englisch."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amélioration intégrée de Zoom pour les transcriptions Zoom Scribe, fournie par Zoom AI Services. Fonctionnalité complémentaire : Zoom peut facturer des frais supplémentaires. Voir zoom.ai pour plus de détails. Anglais uniquement."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom 为 Zoom Scribe 转写内容提供的内置润色，由 Zoom AI Services 提供。附加功能：Zoom 可能收取额外费用，详情请见 zoom.ai。仅支持英语。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom 為 Zoom Scribe 轉錄內容提供的內建潤飾，由 Zoom AI Services 提供。附加功能：Zoom 可能收取額外費用，詳情請見 zoom.ai。僅支援英文。"
+          }
+        }
+      }
+    },
     "" : {
       "localizations" : {
         "de" : {

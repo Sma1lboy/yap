@@ -96,7 +96,7 @@ enum OnboardingPermissionKind: String, CaseIterable, Identifiable {
 
         case .accessibility:
             return OnboardingPermissionDescriptor(
-                title: String(localized: "Accessibility"),
+                title: ControlPermission.settingsName,
                 subtitle: String(localized: "Yap uses Accessibility to type transcriptions directly into any app.")
             )
 
@@ -118,6 +118,8 @@ struct OnboardingPermissionDescriptor {
 enum OnboardingPermissionStatus: Equatable {
     case granted
     case needsAccess
+    /// Granted for chosen apps only, which isn't enough (macOS 27.3 and later).
+    case limited
     case denied
     case restricted
     case unknown
@@ -127,7 +129,7 @@ enum OnboardingPermissionStatus: Equatable {
     }
 
     var requiresSettings: Bool {
-        self == .denied || self == .restricted
+        self == .denied || self == .restricted || self == .limited
     }
 
     var label: String {
@@ -136,6 +138,8 @@ enum OnboardingPermissionStatus: Equatable {
             return String(localized: "Granted")
         case .needsAccess:
             return String(localized: "Needs access")
+        case .limited:
+            return String(localized: "Limited")
         case .denied:
             return String(localized: "Denied")
         case .restricted:
@@ -151,7 +155,7 @@ enum OnboardingPermissionStatus: Equatable {
             return AppTheme.Text.secondary
         case .needsAccess:
             return AppTheme.Text.secondary
-        case .denied, .restricted:
+        case .denied, .restricted, .limited:
             return AppTheme.Status.error
         case .unknown:
             return AppTheme.Text.secondary
