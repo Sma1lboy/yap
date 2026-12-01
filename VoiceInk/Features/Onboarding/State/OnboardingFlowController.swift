@@ -484,10 +484,10 @@ final class OnboardingFlowController {
         finishOnboarding(onComplete: onComplete)
     }
 
-    /// Skip, shown from the practice steps on (after permissions, microphone, model and API): finishes the same way
-    /// as the last step, so the fallback mode and shortcut are installed and config.json is applied.
+    /// Skip, shown on every step (including permissions, so nobody gets stuck if macOS misreports a grant):
+    /// finishes the same way as the last step, so the fallback mode and shortcut are installed and config.json
+    /// is applied.
     func skipOnboarding(onComplete: () -> Void) {
-        guard coordinator.requiredPermissionsGranted else { return }
         finishOnboarding(onComplete: onComplete)
     }
 

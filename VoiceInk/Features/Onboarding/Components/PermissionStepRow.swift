@@ -7,6 +7,8 @@ struct PermissionStepRow: View {
     let isActive: Bool
     let isLocked: Bool
     let showsRestartHint: Bool
+    var guidance: String? = nil
+    var help: ControlPermission.SetupHelp? = nil
     let actionTitle: String
     let onSelect: () -> Void
     let onAction: () -> Void
@@ -18,9 +20,15 @@ struct PermissionStepRow: View {
                 stepNumberView
 
                 VStack(alignment: .leading, spacing: AppTheme.Spacing.x1) {
-                    Text(LocalizedStringKey(descriptor.title))
-                        .font(AppTheme.font(.callout, .semibold))
-                        .foregroundColor(AppTheme.Text.primary)
+                    HStack(spacing: AppTheme.Spacing.x2) {
+                        Text(LocalizedStringKey(descriptor.title))
+                            .font(AppTheme.font(.callout, .semibold))
+                            .foregroundColor(AppTheme.Text.primary)
+
+                        if let help {
+                            PermissionHelpButton(help: help)
+                        }
+                    }
 
                     Text(LocalizedStringKey(descriptor.subtitle))
                         .font(AppTheme.font(.footnote))
@@ -42,6 +50,14 @@ struct PermissionStepRow: View {
                 } else {
                     actionButton
                 }
+            }
+
+            if isActive && !isLocked && !status.isGranted, let guidance {
+                Text(guidance)
+                    .font(AppTheme.font(.footnote))
+                    .foregroundColor(status == .limited ? AppTheme.Status.error : AppTheme.Text.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, AppTheme.Spacing.x12)
             }
 
             if !isLocked && showsRestartHint {
@@ -110,7 +126,7 @@ struct PermissionStepRow: View {
 
     private var statusTone: Color {
         switch status {
-        case .denied, .restricted:
+        case .denied, .restricted, .limited:
             return AppTheme.Status.error
         default:
             return AppTheme.Text.secondary
@@ -133,5 +149,65 @@ struct PermissionStepRow: View {
             .buttonStyle(.plain)
             .foregroundColor(AppTheme.Action.secondaryForeground)
         }
+    }
+}
+
+/// An info button that shows how to grant a permission in System Settings.
+private struct PermissionHelpButton: View {
+    let help: ControlPermission.SetupHelp
+    @State private var isShowingHelp = false
+
+    var body: some View {
+        Button {
+            isShowingHelp.toggle()
+        } label: {
+            Image(yapIcon: "info.circle")
+                .font(AppTheme.font(.body))
+                .foregroundColor(AppTheme.Text.muted)
+        }
+        .buttonStyle(.plain)
+        .help(help.title)
+        .accessibilityLabel(help.title)
+        .popover(isPresented: $isShowingHelp, arrowEdge: .bottom) {
+            PermissionHelpContent(help: help)
+        }
+    }
+}
+
+private struct PermissionHelpContent: View {
+    let help: ControlPermission.SetupHelp
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.x3) {
+            Text(help.title)
+                .font(AppTheme.font(.body, .semibold))
+
+            ForEach(Array(help.steps.enumerated()), id: \.offset) { index, step in
+                HStack(alignment: .firstTextBaseline, spacing: AppTheme.Spacing.x2) {
+                    Text(verbatim: "\(index + 1).")
+                        .font(AppTheme.font(.footnote, .semibold))
+                        .monospacedDigit()
+                    Text(step)
+                        .font(AppTheme.font(.footnote))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+
+            if let fix = help.chosenAppsFix {
+                Text(fix)
+                    .font(AppTheme.font(.footnote))
+                    .foregroundColor(AppTheme.Status.error)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Divider()
+
+            Text(help.note)
+                .font(AppTheme.font(.caption))
+                .foregroundColor(AppTheme.Text.muted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(AppTheme.Spacing.x4)
+        .frame(width: 320, alignment: .leading)
     }
 }

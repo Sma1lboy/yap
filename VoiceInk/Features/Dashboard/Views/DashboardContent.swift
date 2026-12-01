@@ -27,8 +27,7 @@ struct DashboardContent: View {
     @State private var autoLearnFailurePresentationTask: Task<Void, Never>?
     @State private var isInsightsViewPresented = false
     @State private var selectedInsightPeriod: DashboardInsightPeriod = .allTime
-    @State private var isAccessibilityEnabled = AXIsProcessTrusted()
-    @EnvironmentObject private var updaterViewModel: UpdaterViewModel
+    @State private var controlPermissionStatus = ControlPermission.status
     @ObservedObject private var modeManager = ModeManager.shared
     @EnvironmentObject private var transcriptionModelManager: TranscriptionModelManager
     @State private var isSystemInfoCopied = false
@@ -65,7 +64,6 @@ struct DashboardContent: View {
         }
         .onAppear {
             refreshAccessibilityStatus()
-            updaterViewModel.checkForUpdatesIfDue()
             if shouldAutomaticallyPresentAutoLearnFailure {
                 scheduleAutoLearnFailurePresentation()
             }
@@ -186,8 +184,11 @@ struct DashboardContent: View {
     /// Scrolls above the history list: reminders, this week's panel, footer links.
     private var homeHeader: some View {
         VStack(alignment: .leading, spacing: DashboardLayout.sectionSpacing) {
-            if !isAccessibilityEnabled {
-                DashboardAccessibilityReminder(onOpenSettings: openAccessibilitySettings)
+            if controlPermissionStatus != .granted {
+                DashboardAccessibilityReminder(
+                    status: controlPermissionStatus,
+                    onOpenSettings: ControlPermission.openSettings
+                )
             }
 
             if !modeManager.hasEnabledConfiguration {
@@ -324,13 +325,7 @@ struct DashboardContent: View {
 
 
     private func refreshAccessibilityStatus() {
-        isAccessibilityEnabled = AXIsProcessTrusted()
-    }
-
-    private func openAccessibilitySettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-            NSWorkspace.shared.open(url)
-        }
+        controlPermissionStatus = ControlPermission.status
     }
 
     private func openModelPerformancePanel() {
@@ -486,7 +481,17 @@ struct DashboardContent: View {
 }
 
 private struct DashboardAccessibilityReminder: View {
+    let status: ControlPermission.Status
     let onOpenSettings: () -> Void
+
+    private var title: String {
+        String(localized: "Allow Yap in \(ControlPermission.settingsName)")
+    }
+
+    private var message: String {
+        ControlPermission.statusNote
+            ?? String(localized: "Required for Yap to paste transcripts into other apps and for its shortcuts to work.")
+    }
 
     var body: some View {
         HStack(alignment: .center, spacing: AppTheme.Spacing.x3) {
@@ -502,12 +507,12 @@ private struct DashboardAccessibilityReminder: View {
             .frame(width: 34, height: 34)
 
             VStack(alignment: .leading, spacing: AppTheme.Spacing.x1) {
-                Text("Enable Accessibility Access")
+                Text(title)
                     .font(AppTheme.font(.body, .semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
 
-                Text("Required for Yap to paste transcripts into other apps and for its shortcuts to work.")
+                Text(message)
                     .font(AppTheme.font(.caption))
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
@@ -516,7 +521,7 @@ private struct DashboardAccessibilityReminder: View {
             Spacer(minLength: 12)
 
             AppActionButton("Open Settings", action: onOpenSettings)
-                .help("Open Accessibility settings")
+                .help("Open Settings")
         }
         .padding(AppTheme.Spacing.x4)
         .frame(maxWidth: .infinity, alignment: .leading)

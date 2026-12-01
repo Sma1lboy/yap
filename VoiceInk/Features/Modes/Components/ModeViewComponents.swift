@@ -173,19 +173,28 @@ struct ConfigurationRow: View {
 
     private var selectedLanguage: String? {
         if let langCode = config.selectedLanguage {
-            if langCode == "auto" { return String(localized: "Auto") }
-
+            var code = langCode
+            var resolvedModel: (any TranscriptionModel)?
             if let modelName = config.selectedTranscriptionModelName,
                 let model = TranscriptionModelRegistry.model(
                     forSelectionKey: modelName,
                     in: transcriptionModelManager.allAvailableModels
-                ),
-                let langName = TranscriptionLanguageSupport.languages(
-                    for: model, realtimeEnabled: config.isRealtimeTranscriptionEnabled)[langCode]
+                )
             {
-                return TranscriptionLanguageSupport.displayName(langCode, catalogName: langName)
+                resolvedModel = model
+                code = TranscriptionLanguageSupport.validLanguageOrFallback(
+                    langCode, for: model, realtimeEnabled: config.isRealtimeTranscriptionEnabled)
             }
-            return langCode.uppercased()
+
+            if code == "auto" { return String(localized: "Auto") }
+
+            if let model = resolvedModel,
+                let langName = TranscriptionLanguageSupport.languages(
+                    for: model, realtimeEnabled: config.isRealtimeTranscriptionEnabled)[code]
+            {
+                return TranscriptionLanguageSupport.displayName(code, catalogName: langName)
+            }
+            return code.uppercased()
         }
         return "Default"
     }

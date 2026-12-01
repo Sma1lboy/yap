@@ -701,8 +701,8 @@ class CursorPaster {
     // Posts Cmd+V via CGEvent without modifying the active input source.
     @MainActor
     private static func pasteFromClipboard() async -> (result: PasteResult, commandTime: TimeInterval?) {
-        guard AXIsProcessTrusted() else {
-            logger.error("Accessibility permission is required to paste with simulated key events")
+        guard ControlPermission.isGranted else {
+            logger.error("Full control permission is required to paste with simulated key events controlPermission=\(ControlPermission.diagnosticValue, privacy: .public)")
             return (.commandNotPosted, nil)
         }
 
@@ -867,7 +867,9 @@ extension CursorPaster.Notice.Destination {
 extension CursorPaster.Notice.Reason {
     fileprivate var sentence: String {
         switch self {
-        case .accessibilityMissing: return String(localized: "Allow Accessibility so Yap can paste automatically.")
+        case .accessibilityMissing:
+            return ControlPermission.statusNote
+                ?? String(localized: "Couldn't paste. Allow Yap in \(ControlPermission.settingsName).")
         case .noTextField: return String(localized: "No text field was focused, so Yap didn't paste.")
         case .targetChanged:
             return String(localized: "Another app or field was in front when Yap was about to paste, so it didn't.")
@@ -885,7 +887,8 @@ extension CursorPaster.Notice.Reason {
 extension CursorPaster.Outlets {
     @MainActor static let live = CursorPaster.Outlets(
         clipboard: .general,
-        canPostKeys: { AXIsProcessTrusted() },
+        // Full access only: with macOS 27.3's "Choose Apps" grant, AXIsProcessTrusted() passes but the keys are dropped.
+        canPostKeys: { ControlPermission.isGranted },
         focusCanTakeText: { CursorPaster.focusedElementCanTakeText() },
         frontmostApp: {
             let app = NSWorkspace.shared.frontmostApplication
