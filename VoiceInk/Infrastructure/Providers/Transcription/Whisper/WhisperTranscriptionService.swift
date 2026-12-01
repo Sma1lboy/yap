@@ -86,7 +86,7 @@ class WhisperTranscriptionService: TranscriptionService {
     }
 
     static func readAudioSamples(_ url: URL) throws -> [Float] {
-        samples(fromWAV: try Data(contentsOf: url))
+        samples(fromWAV: try Data(contentsOf: url, options: .mappedIfSafe))
     }
 
     /// Every Int16 sample's float, scaled as the decode always has (÷ 32767, clamped to -1...1). vDSP's own division
